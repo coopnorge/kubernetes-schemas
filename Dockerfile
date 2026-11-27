@@ -1,4 +1,4 @@
-FROM python:3.14.6-alpine3.24@sha256:26730869004e2b9c4b9ad09cab8625e81d256d1ce97e72df5520e806b1709f92
+FROM python:3.15.2-alpine3.24@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
 RUN apk --no-cache add bats curl
 COPY requirements.txt /code/
 RUN pip install -r /code/requirements.txt
