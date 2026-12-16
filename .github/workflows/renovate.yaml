@@ -21,4 +21,3 @@ jobs:
     secrets: inherit
     with:
       log-level: ${{ github.event.inputs.log-level || 'debug' }}
-      forward-logs-to-datadog: true
