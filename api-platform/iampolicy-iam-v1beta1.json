@@ -40,7 +40,8 @@
                   "required": [
                     "logType"
                   ],
-                  "type": "object"
+                  "type": "object",
+                  "additionalProperties": false
                 },
                 "type": "array"
               },
@@ -53,7 +54,8 @@
               "auditLogConfigs",
               "service"
             ],
-            "type": "object"
+            "type": "object",
+            "additionalProperties": false
           },
           "type": "array"
         },
@@ -79,7 +81,8 @@
                   "expression",
                   "title"
                 ],
-                "type": "object"
+                "type": "object",
+                "additionalProperties": false
               },
               "members": {
                 "description": "Optional. The list of IAM users to be bound to the role.",
@@ -97,7 +100,8 @@
             "required": [
               "role"
             ],
-            "type": "object"
+            "type": "object",
+            "additionalProperties": false
           },
           "type": "array"
         },
@@ -180,13 +184,15 @@
           "required": [
             "kind"
           ],
-          "type": "object"
+          "type": "object",
+          "additionalProperties": false
         }
       },
       "required": [
         "resourceRef"
       ],
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false
     },
     "status": {
       "description": "IAMPolicyStatus defines the observed state of IAMPolicy",
@@ -216,7 +222,8 @@
                 "type": "string"
               }
             },
-            "type": "object"
+            "type": "object",
+            "additionalProperties": false
           },
           "type": "array"
         },
@@ -226,7 +233,8 @@
           "type": "integer"
         }
       },
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false
     }
   },
   "type": "object"

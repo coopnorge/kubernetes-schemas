@@ -1,0 +1,68 @@
+{
+  "description": "L4LBConfig is the Schema for the l4lbconfigs API",
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": "string"
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": "string"
+    },
+    "spec": {
+      "description": "L4LBConfigSpec defines the desired state of L4LBConfig",
+      "properties": {
+        "logging": {
+          "description": "LoggingConfig defines the parameters for LB logging.",
+          "properties": {
+            "enabled": {
+              "default": false,
+              "description": "Enabled allows toggling of Cloud Logging.",
+              "type": "boolean"
+            },
+            "optionalFields": {
+              "description": "OptionalFields is a list of additional metadata fields to include. Only valid when optionalMode is set to 'CUSTOM'.",
+              "items": {
+                "default": "",
+                "type": "string"
+              },
+              "type": "array",
+              "x-kubernetes-list-type": "set"
+            },
+            "optionalMode": {
+              "description": "OptionalMode defines which metadata fields to include in the logs. Options: INCLUDE_ALL_OPTIONAL, EXCLUDE_ALL_OPTIONAL, CUSTOM.\n\nPossible enum values:\n - `\"CUSTOM\"`\n - `\"EXCLUDE_ALL_OPTIONAL\"`\n - `\"INCLUDE_ALL_OPTIONAL\"`",
+              "enum": [
+                "CUSTOM",
+                "EXCLUDE_ALL_OPTIONAL",
+                "INCLUDE_ALL_OPTIONAL"
+              ],
+              "type": "string"
+            },
+            "sampleRate": {
+              "description": "SampleRate is the percentage of flows to log, from 0 to 1000000. 1000000 means 100% of packets are logged.",
+              "format": "int32",
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object",
+          "x-kubernetes-validations": [
+            {
+              "message": "optionalFields can only be set when optionalMode is 'CUSTOM', and must be set when optionalMode is 'CUSTOM'",
+              "rule": "(has(self.optionalMode) && self.optionalMode == 'CUSTOM' && has(self.optionalFields) && size(self.optionalFields) > 0) || ((!has(self.optionalMode) || self.optionalMode != 'CUSTOM') && (!has(self.optionalFields) || size(self.optionalFields) == 0))"
+            }
+          ],
+          "additionalProperties": false
+        }
+      },
+      "type": "object",
+      "additionalProperties": false
+    },
+    "status": {
+      "description": "L4LBConfigStatus defines the observed state of L4LBConfig",
+      "type": "object"
+    }
+  },
+  "type": "object"
+}

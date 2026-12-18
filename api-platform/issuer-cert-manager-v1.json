@@ -78,7 +78,7 @@
               "additionalProperties": false
             },
             "preferredChain": {
-              "description": "PreferredChain is the chain to use if the ACME server outputs multiple.\nPreferredChain is no guarantee that this one gets delivered by the ACME\nendpoint.\nFor example, for Let's Encrypt's DST cross-sign you would use:\n\"DST Root CA X3\" or \"ISRG Root X1\" for the newer Let's Encrypt root CA.\nThis value picks the first certificate bundle in the combined set of\nACME default and alternative chains that has a root-most certificate with\nthis value as its issuer's common name.",
+              "description": "PreferredChain is the chain to use if the ACME server outputs multiple.\nPreferredChain is no guarantee that this one gets delivered by the ACME\nendpoint.\nFor example, for Let's Encrypt's DST cross-sign you would use:\n\"DST Root CA X3\" or \"ISRG Root X1\" for the newer Let's Encrypt root CA.\nThis value picks the first certificate bundle in the combined set of\nACME default and alternative chains that has a root-most certificate with\nthis value as its issuer's commonname.",
               "maxLength": 64,
               "type": "string"
             },
@@ -104,15 +104,6 @@
               "description": "Profile allows requesting a certificate profile from the ACME server.\nSupported profiles are listed by the server's ACME directory URL.",
               "type": "string"
             },
-            "renewalInformationSource": {
-              "default": "ARI",
-              "description": "RenewalInformationSource allows fetching ACME Renewal Information from the ACME CA\nserver. Default is `ARI`.",
-              "enum": [
-                "ARI",
-                "None"
-              ],
-              "type": "string"
-            },
             "server": {
               "description": "Server is the URL used to access the ACME server's 'directory' endpoint.\nFor example, for Let's Encrypt's staging endpoint, you would use:\n\"https://acme-staging-v02.api.letsencrypt.org/directory\".\nOnly ACME v2 endpoints (i.e. RFC 8555) are supported.",
               "type": "string"
@@ -122,7 +113,7 @@
               "type": "boolean"
             },
             "solvers": {
-              "description": "Solvers is a list of challenge solvers that will be used to solve\nACME challenges for the matching domains.\nSolver configurations must be provided in order to obtain certificates\nfrom an ACME server, unless the ACME server pre-authorizes every\nidentifier on every order, including renewals, out of band\n(e.g. pre-validated domains), in which case solvers may be omitted\nand no Challenge resources will be created. If any identifier on an\norder is not pre-authorized and no solver matches it, the order will\nremain pending indefinitely, with only a Warning event recorded\nagainst it.\nFor more information, see: https://cert-manager.io/docs/configuration/acme/",
+              "description": "Solvers is a list of challenge solvers that will be used to solve\nACME challenges for the matching domains.\nSolver configurations must be provided in order to obtain certificates\nfrom an ACME server.\nFor more information, see: https://cert-manager.io/docs/configuration/acme/",
               "items": {
                 "description": "An ACMEChallengeSolver describes how to solve ACME challenges for the issuer it is part of.\nA selector may be provided to use different solving strategies for different DNS names.\nOnly one of HTTP01 or DNS01 must be provided.",
                 "properties": {
@@ -434,14 +425,6 @@
                         ],
                         "type": "object",
                         "additionalProperties": false
-                      },
-                      "nameservers": {
-                        "description": "Nameservers defines a list of DNS nameservers to use for DNS01 propagation\nchecks. Each entry must be in the format `<host>:<port>` for plain DNS,\nwhere host may be an IP address or hostname, or\n`https://<DoH RFC 8484 server address>` for DNS over HTTPS. If not set,\nthe controller's configured global DNS01 recursive nameservers are used.\nWhen specified, this overrides the global nameservers for this solver\nonly, and disables the authoritative nameserver check.",
-                        "items": {
-                          "type": "string"
-                        },
-                        "type": "array",
-                        "x-kubernetes-list-type": "atomic"
                       },
                       "rfc2136": {
                         "description": "Use RFC2136 (\"Dynamic Updates in the Domain Name System\") (https://datatracker.ietf.org/doc/rfc2136/)\nto manage DNS01 challenge records.",
