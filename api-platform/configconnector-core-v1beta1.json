@@ -104,7 +104,8 @@
           "type": "string"
         }
       },
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false
     },
     "status": {
       "description": "ConfigConnectorStatus defines the observed state of ConfigConnector",
@@ -125,7 +126,8 @@
       "required": [
         "healthy"
       ],
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false
     }
   },
   "type": "object"

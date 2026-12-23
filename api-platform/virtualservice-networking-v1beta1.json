@@ -775,11 +775,6 @@
                 "type": "object",
                 "additionalProperties": false
               },
-              "mirror_percent": {
-                "description": "Percentage of the traffic to be mirrored by the `mirror` field.",
-                "nullable": true,
-                "type": "integer"
-              },
               "mirrorPercent": {
                 "description": "Percentage of the traffic to be mirrored by the `mirror` field.",
                 "nullable": true,
@@ -795,6 +790,11 @@
                 },
                 "type": "object",
                 "additionalProperties": false
+              },
+              "mirror_percent": {
+                "description": "Percentage of the traffic to be mirrored by the `mirror` field.",
+                "nullable": true,
+                "type": "integer"
               },
               "name": {
                 "description": "The name assigned to the route for debugging purposes.",
