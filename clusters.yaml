@@ -1,0 +1,75 @@
+# Cluster and CRD configuration for sync_cluster_schemas.py
+#
+# Defines which GKE clusters to introspect for kubeconform JSON schemas
+# written into output_dir.
+
+output_dir: api-platform
+filename_format: "{kind}-{group}-{version}"
+
+clusters:
+  api-platform-dev:
+    context: gke_apiplatform-dev-cdc1_europe-north1_api-platform-dev
+    project: apiplatform-dev-cdc1
+    location: europe-north1
+    cluster: api-platform-dev
+  api-production:
+    context: gke_apiplatform-production-99cc_europe-north1_corona
+    project: apiplatform-production-99cc
+    location: europe-north1
+    cluster: corona
+  api-staging:
+    context: gke_apiplatform-staging-52e7_europe-north1_coronita
+    project: apiplatform-staging-52e7
+    location: europe-north1
+    cluster: coronita
+  management-prod:
+    context: gke_management-gke-production-9ee5_europe-north1_management-gke-prd
+    project: management-gke-production-9ee5
+    location: europe-north1
+    cluster: management-gke-prd
+  management-staging:
+    context: gke_management-gke-staging-f84d_europe-north1_management-gke-stg
+    project: management-gke-staging-f84d
+    location: europe-north1
+    cluster: management-gke-stg
+
+# API groups to sync (supports exact names and fnmatch globs such as "*.istio.io")
+include_groups:
+  # GKE Autopilot & GKE networking/compute
+  - auto.gke.io
+  - cloud.google.com
+  - networking.gke.io
+  # Istio
+  - "*.istio.io"
+  # Kubernetes Gateway API
+  - gateway.networking.k8s.io
+  # External Secrets (current & legacy)
+  - external-secrets.io
+  - generators.external-secrets.io
+  - kubernetes-client.io
+  # KEDA
+  - keda.sh
+  # Elastic Cloud on Kubernetes (ECK)
+  - "*.k8s.elastic.co"
+  # Datadog
+  - datadoghq.com
+  # ArgoCD
+  - argoproj.io
+  # Cert-Manager
+  - cert-manager.io
+  - acme.cert-manager.io
+  # Spacelift Kubernetes workers
+  - workers.spacelift.io
+  # Config Connector core resources
+  - core.cnrm.cloud.google.com
+
+# Specific CRDs to include from groups not listed in include_groups
+include_crds:
+  - iampartialpolicies.iam.cnrm.cloud.google.com
+  - iampolicies.iam.cnrm.cloud.google.com
+  - iamserviceaccounts.iam.cnrm.cloud.google.com
+
+# API groups explicitly excluded (takes precedence over include_groups globs)
+exclude_groups:
+  - "*.upbound.io"
+  - "*.crossplane.io"
